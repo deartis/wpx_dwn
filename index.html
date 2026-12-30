@@ -1,65 +1,969 @@
 <!doctype html>
 <html lang="pt-BR">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101210">
-<link rel="icon" type="image/svg+xml" href="signal.svg">
-<title>WPX Rádio — Download para Android e Linux</title>
-<meta name="description" content="Baixe a versão mais recente do WPX Rádio para Android e Linux. Escolha um dos 40 canais e converse por voz pela internet.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101210;color:#faf9ef;font:16px/1.55 system-ui,sans-serif}main,nav,footer{width:min(1120px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{height:80px;border-bottom:1px solid #ffffff20}a{color:inherit;text-underline-offset:5px}nav a,footer a{font-size:14px;text-decoration:none}a:hover{color:#ffc55a}.brand{font:bold italic 28px Arial;letter-spacing:-2px}.brand span,small,b{color:#ffb332}small,.meta,.num{font: bold 12px/1.6 monospace;letter-spacing:1.4px;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:3%;padding:60px 0 70px}h1,h2,h3,p{margin:0}h1{font-size:clamp(56px,6vw,88px);line-height:1;letter-spacing:-.065em;margin:20px 0 24px}p,footer{color:#bcbfb7}.intro{font-size:19px;max-width:460px}.btn,button{background:#ffb332;color:#161509;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:12px;font:bold 17px system-ui;padding:18px 28px;text-decoration:none;cursor:pointer}.btn{margin:32px 0 14px}.btn:hover,button:hover{background:#ffd27c;color:black}.meta{color:#c4c4bb;letter-spacing:.4px;text-transform:none}.art{background:radial-gradient(ellipse,#d9902528,transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;border-radius:30px}.art svg{display:block;width:100%}section+section,footer{border-top:1px solid #ffffff20;padding:48px 0}h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.15;margin:10px 0 28px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{background:#1a1d19;border:1px solid #ffffff10;border-radius:16px;padding:24px}h3{margin:14px 0 8px}code{overflow-wrap:anywhere;color:#c4c4bb}button{font-size:14px;padding:12px 16px;flex-shrink:0}details{padding:16px 0;border-bottom:1px solid #ffffff18}summary{cursor:pointer;font-weight:600}details p{padding-top:10px}footer{font-size:14px}#verify[hidden]{display:none}
-@media(max-width:740px){.hero,.steps{grid-template-columns:1fr}.hero{padding:38px 0 28px;gap:18px}.art{width:min(100%,370px);margin:auto}.btn{width:100%}.row{align-items:start;flex-direction:column}nav{height:64px;gap:8px}nav img{width:76px}nav a{font-size:13px}.intro{font-size:17px}.steps{gap:12px}section+section{padding:32px 0}}
-[hidden]{display:none!important}
-.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:18px 14px;margin-top:30px}
-.downloads .btn{width:100%;margin:0 0 8px;padding:16px 10px;font-size:16px;border:1px solid #ffb332}
-#deb{background:#ffb3320a;color:#ffbd4c}
-#deb:hover{background:#ffb33222}
-.downloads .meta{text-align:center;letter-spacing:0}
-.downloads p{text-align:center;font-size:13px}
-.row code{min-width:0}
-</style>
-<nav><img src="wpx.svg" width="100" alt="WPX Rádio"><a href="#instalar">Como instalar</a><a href="https://github.com/deartis/wpx_dwn/releases">Versões ↗</a></nav>
-<main>
-<section class="hero"><div><small>● WPX Rádio &nbsp; / &nbsp; Android + Linux</small>
-<h1>Escolha o canal.<br><b>Aperte e fale.</b></h1>
-<p class="intro">Converse com sua turma em 40 canais de voz pela internet. Solte o botão para ouvir, mesmo com o rádio em segundo plano.</p>
-<div class="downloads">
-<div><a id="apk" class="btn" href="https://github.com/deartis/wpx_dwn/releases"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span>Android · .apk</span></a>
-<div class="meta" id="apk-meta" aria-live="polite">Escolha o arquivo .apk em Assets</div>
-<p>Android 7.0 ou superior</p></div>
-<div><a id="deb" class="btn" href="https://github.com/deartis/wpx_dwn/releases"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span>Linux · .deb</span></a>
-<div class="meta" id="deb-meta" aria-live="polite">Escolha o arquivo .deb em Assets</div>
-<p>Ubuntu ou Pop!_OS 24.04 · x86-64</p></div>
-</div></div>
-<div class="art"><svg viewBox="0 0 500 480" role="img" aria-label="Ilustração de um rádio WPX no canal 09">
-<defs><linearGradient id="case" x2="1" y2=".8"><stop stop-color="#60615b"/><stop offset=".25" stop-color="#30322e"/><stop offset=".8" stop-color="#181917"/><stop offset="1" stop-color="#41413e"/></linearGradient><linearGradient id="lcd" x2="0" y2="1"><stop stop-color="#ffd678"/><stop offset="1" stop-color="#e99519"/></linearGradient><pattern id="grill" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="7" fill="#090a09" rx="2"/></pattern></defs>
-<g stroke="#ffb332" fill="none" stroke-width="1.5"><circle cx="252" cy="240" r="193" opacity=".18"/><circle cx="252" cy="240" r="153" opacity=".3"/><path d="M12 250h25l7-15 7 30 9-61 10 92 11-130 10 151 9-94 8 46 8-19h270l9-21 10 48 12-96 10 125 9-82 7 42 10-16h35" opacity=".85"/></g>
-<g transform="rotate(9 250 250)" stroke="#070807" stroke-width="4">
-<rect x="161" y="17" width="23" height="153" rx="11" fill="url(#case)"/><rect x="153" y="111" width="40" height="48" rx="8" fill="url(#case)"/>
-<rect x="290" y="117" width="52" height="48" rx="9" fill="url(#case)"/><path d="M292 129h48" stroke="#ffb332"/>
-<rect x="121" y="211" width="33" height="93" rx="9" fill="#ed9414"/>
-<rect x="133" y="147" width="239" height="303" rx="35" fill="#090a09"/>
-<rect x="130" y="142" width="231" height="297" rx="31" fill="url(#case)" stroke="#555650" stroke-width="2"/>
-<rect x="149" y="189" width="193" height="110" rx="11" fill="url(#lcd)" stroke-width="9"/>
-<g stroke="none" font-family="monospace" font-weight="bold"><image href="wpx.svg" x="160" y="151" width="69" height="31"/><circle cx="322" cy="168" r="5" fill="#b9e47a"/><text x="166" y="218" font-size="13">RX ▮▮▮▮▮</text><text x="287" y="218" font-size="13">100%</text><text x="165" y="271" font-size="25">CANAL</text><text x="249" y="275" font-size="63">09</text></g>
-<rect x="159" y="316" width="170" height="62" rx="8" fill="url(#grill)" stroke="none"/>
-<rect x="175" y="388" width="140" height="32" rx="12" fill="#10110f"/><text x="245" y="410" text-anchor="middle" fill="#ffb332" font-family="monospace" font-size="17" stroke="none">◀  PTT  ▶</text></g></svg></div></section>
-<section id="instalar"><small>Primeiros passos</small><h2>Como instalar no Android</h2>
-<div class="steps"><article><b class="num">01 / Download</b><h3>Baixe o APK</h3><p>Toque no botão acima. Se o GitHub abrir a página da versão, escolha o arquivo .apk em Assets.</p></article>
-<article><b class="num">02 / Instalação</b><h3>Abra o arquivo</h3><p>Em Downloads, toque no APK. Se o Android solicitar, permita a instalação por esse navegador e confirme.</p></article>
-<article><b class="num">03 / Rádio</b><h3>Entre no canal</h3><p>Entre ou crie sua conta. Escolha o mesmo canal da sua turma e permita o acesso ao microfone para transmitir.</p></article></div></section>
-<section id="linux"><small>Instalação e atualização</small><h2>Como instalar no Linux</h2>
-<div class="steps">
-<article><b class="num">01 / Download</b><h3>Baixe o pacote .deb</h3><p>Para PCs Intel ou AMD de 64 bits, use o botão Linux acima. Se o GitHub abrir a lista de versões, procure o arquivo que termina em _amd64.deb em Assets.</p></article>
-<article><b class="num">02 / Instalação</b><h3>Abra o instalador</h3><p>Em Downloads, dê dois cliques no arquivo. Se abrir como um arquivo compactado, clique com o botão direito e escolha Abrir com → Instalador de pacotes.</p></article>
-<article><b class="num">03 / Rádio</b><h3>Inicie o WPX</h3><p>Confirme a instalação e informe sua senha do sistema se solicitado. Abra WPX Rádio no menu de aplicativos. Segure a barra de espaço para falar.</p></article>
-</div></section>
-<section id="integridade" hidden><small>Integridade dos arquivos</small><h2>SHA-256</h2>
-<details id="apk-verify" hidden><summary>Android (.apk)</summary><div class="row"><code id="apk-hash"></code><button id="apk-copy">Copiar código</button></div></details>
-<details id="deb-verify" hidden><summary>Linux (.deb)</summary><div class="row"><code id="deb-hash"></code><button id="deb-copy">Copiar código</button></div></details>
-</section>
-<section><h2>Dúvidas frequentes</h2><details><summary>Já tenho o WPX. Como atualizo?</summary><p><b>Android</b> · Toque em Baixar na barra de atualização do WPX e confirme a instalação.</p><p><b>Linux</b> · Se você instalou pelo pacote .deb, feche o WPX e abra o novo pacote para atualizar. Não precisa desinstalar a versão anterior.</p></details>
-<details><summary>Preciso de internet?</summary><p>Sim. O WPX usa Wi-Fi ou dados móveis para transmitir e receber voz.</p></details>
-<details><summary>Posso ouvir em segundo plano no Android?</summary><p>Sim, a partir da build 3. Permita as notificações para acompanhar o serviço de rádio. O microfone é interrompido ao sair da tela.</p></details></section></main>
-<footer><img src="signal.svg" width="40" alt="WPX Rádio"> <a href="https://github.com/deartis/wpx_dwn/releases/latest">GitHub Releases ↗</a></footer>
-<script src="app.js?v=linux1"></script></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06070A">
+  <link rel="icon" type="image/svg+xml" href="signal.svg">
+  <title>WPX Rádio — Rádio PX Digital para Android e Linux</title>
+  <meta name="description" content="Converse por PTT em 40+ canais de voz pela internet com áudio Opus HD, 7 rádios adaptativos, Radar DX 60fps, Station Link e Equalizador de 10 bandas. Disponível para Android e Linux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070A;
+      --bg-elev: #0D1016;
+      --card: #12161F;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 175, 55, 0.35);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --cyan: #00E5FF;
+      --green: #22C55E;
+      --red: #EF4444;
+      --accent: #D4AF37;
+      --accent-glow: rgba(212, 175, 55, 0.22);
+      --rig-bg: #090A0E;
+      --rig-surface: #14151C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(212, 175, 55, 0.10), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(0, 229, 255, 0.07), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: 'Share Tech Mono', ui-monospace, monospace; }
+    .display { font-family: 'Orbitron', sans-serif; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* Navbar */
+    header.nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 7, 10, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-link img { height: 32px; width: auto; display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--gold);
+      color: #0A0904;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .nav-cta:hover { background: #E9C65B; transform: translateY(-1px); color: #0A0904; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86EFAC;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .pill-live .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(.85); }
+    }
+
+    h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+    h1 .grad {
+      background: linear-gradient(95deg, #F8FAFC 10%, #F5D576 55%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    /* Download cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dl-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .dl-btn.primary {
+      background: linear-gradient(135deg, #E2BE4C, #C49622);
+      color: #0B0903;
+      border-color: rgba(255, 220, 120, 0.55);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.22);
+    }
+    .dl-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(212, 175, 55, 0.34); }
+    .dl-btn.secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 10px 28px rgba(0, 229, 255, 0.12);
+    }
+    .dl-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+    .dl-meta {
+      font-size: 11.5px;
+      opacity: 0.82;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: var(--dim);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-note span::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Interactive Radio Rig Preview */
+    .rig-stage {
+      position: relative;
+      padding: 20px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 68%),
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .rig-chassis {
+      background: linear-gradient(160deg, var(--rig-surface), var(--rig-bg));
+      border: 1.5px solid color-mix(in srgb, var(--accent) 45%, #1F2430);
+      border-radius: 18px;
+      padding: 16px;
+      transition: border-color .25s ease, box-shadow .25s ease;
+      box-shadow: 0 0 32px var(--accent-glow);
+    }
+    .rig-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+    .rig-model {
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--text);
+    }
+    .rig-badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      letter-spacing: .9px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      color: var(--accent);
+    }
+    .rig-lcd {
+      background: #040609;
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, #1C212C);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rig-lcd::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+    .lcd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .lcd-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .lcd-status.tx { color: var(--red); }
+    .lcd-freq-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lcd-freq {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+    .lcd-ch {
+      font-size: 14px;
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .smeter {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 3px;
+      margin-top: 12px;
+      height: 10px;
+    }
+    .smeter i {
+      display: block;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.08);
+      transition: background .15s ease;
+    }
+    .smeter i.on { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); }
+    .smeter i.hot { background: var(--red); box-shadow: 0 0 6px rgba(239,68,68,.6); }
+
+    .rig-qap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      overflow-x: auto;
+      font-size: 10.5px;
+    }
+    .qap-tag {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .qap-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .qap-chip.speaking {
+      border-color: rgba(34,197,94,.6);
+      background: rgba(34,197,94,.14);
+      color: #BBF7D0;
+    }
+
+    .rig-ptt {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 22%, #141720), #0D1016);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    .rig-ptt.tx {
+      background: linear-gradient(180deg, #DC2626, #991B1B);
+      border-color: #FCA5A5;
+      transform: scale(0.985);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+    }
+
+    .skin-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .skin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .skin-pill .sw {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .skin-pill.active, .skin-pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 68px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+    .sec-desc {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 32px;
+      font-size: 15.5px;
+    }
+
+    /* Fleet Grid */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .fleet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .fleet-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.2); }
+    .fleet-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fleet-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .plan-chip {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: .8px;
+      font-weight: 700;
+    }
+    .plan-pres { background: rgba(212,175,55,.15); color: #F5D576; border: 1px solid rgba(212,175,55,.4); }
+    .plan-exp { background: rgba(56,189,248,.14); color: #7DD3FC; border: 1px solid rgba(56,189,248,.4); }
+    .fleet-card h3 { font-size: 16px; font-weight: 700; }
+    .fleet-card p { font-size: 13px; color: var(--muted); flex: 1; }
+    .fleet-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fleet-tags span {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Features */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feat-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .feat-card h3 { font-size: 16px; margin-bottom: 6px; }
+    .feat-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Install Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0B0903;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .step-num {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .step h3 { font-size: 16px; margin-bottom: 6px; }
+    .step p { font-size: 13.5px; color: var(--muted); }
+    .step code {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: #E2E8F0;
+    }
+
+    /* Integrity SHA-256 */
+    .verify-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .verify-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .verify-row code {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-strong);
+      color: #F5D576;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--gold); color: #0B0903; }
+    [hidden] { display: none !important; }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; }
+    details {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after { content: "+"; color: var(--gold); font-size: 20px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 46px;
+      color: var(--dim);
+      font-size: 13.5px;
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a:hover { color: var(--gold); }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 0 48px; gap: 30px; }
+      .feat-grid, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="container">
+      <a class="brand-link" href="#">
+        <img src="wpx.svg" alt="WPX Rádio">
+      </a>
+      <div class="nav-links">
+        <a href="#frota">A Frota</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#instalar">Instalação</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="https://github.com/deartis/wpx_dwn/releases" target="_blank" rel="noopener">Releases ↗</a>
+      </div>
+      <a class="nav-cta" href="#baixar">Baixar Grátis</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="baixar">
+      <div>
+        <div class="pill-live mono">
+          <span class="dot"></span>
+          <span>No Ar · Android &amp; Linux PC · Beta Aberto</span>
+        </div>
+        <h1>Seu Rádio PX.<br><span class="grad">No celular e na bancada.</span></h1>
+        <p class="hero-sub">
+          Aperte o PTT e fale com operadores do Brasil inteiro em 40+ canais com áudio Opus HD,
+          7 rádios adaptativos, Radar DX 60 fps, Station Link e Equalizador de 10 bandas.
+        </p>
+
+        <div class="dl-grid">
+          <a id="apk" class="dl-btn primary" href="https://github.com/deartis/wpx_dwn/releases/latest">
+            <div class="dl-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+              <span>Baixar para Android</span>
+            </div>
+            <div class="dl-meta mono" id="apk-meta">APK · Android 7.0+</div>
+          </a>
+
+          <a id="deb" class="dl-btn secondary" href="https://github.com/deartis/wpx_dwn/releases/latest">
+            <div class="dl-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              <span>Baixar para Linux</span>
+            </div>
+            <div class="dl-meta mono" id="deb-meta">.deb · Ubuntu / Pop!_OS 64-bit</div>
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <span>Gratuito no Beta Aberto</span>
+          <span>Sem anúncios</span>
+          <span>Atualização OTA no Android</span>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERATIVO DE BANCADA -->
+      <div class="rig-stage">
+        <div class="rig-chassis" id="rig">
+          <div class="rig-top mono">
+            <span class="rig-model" id="rig-name">WPX 1000 PRESIDENTIAL</span>
+            <span class="rig-badge" id="rig-series">FLAGSHIP</span>
+          </div>
+
+          <div class="rig-lcd">
+            <div class="lcd-row mono">
+              <span class="lcd-status" id="lcd-status">● RX PRONTO</span>
+              <span id="lcd-extra">OPUS HD · BEEP ON</span>
+            </div>
+            <div class="lcd-freq-wrap">
+              <div class="lcd-freq display" id="lcd-freq">27.185 MHz</div>
+              <div class="lcd-ch mono" id="lcd-ch">CH 19</div>
+            </div>
+            <div class="smeter" id="smeter" aria-hidden="true"></div>
+          </div>
+
+          <div class="rig-qap mono">
+            <span class="qap-tag">QAP 3</span>
+            <span class="qap-chip speaking">● PX2-BR · SP</span>
+            <span class="qap-chip">TUBARÃO · MG</span>
+            <span class="qap-chip">VOCÊ</span>
+          </div>
+
+          <button type="button" class="rig-ptt mono" id="demo-ptt">
+            SEGURE PARA TESTAR PTT · ESPAÇO NO PC
+          </button>
+        </div>
+
+        <div class="skin-switcher" id="skin-switcher" role="tablist" aria-label="Escolher modelo de rádio"></div>
+      </div>
+    </section>
+
+    <!-- FROTA -->
+    <section class="block" id="frota">
+      <div class="sec-kicker mono">Minha Bancada · Mobile + PC</div>
+      <h2>7 rádios adaptativos com tema unificado</h2>
+      <p class="sec-desc">
+        Cada modelo transforma 100% do aplicativo — paleta, botões, diálogos e instrumentos —
+        adaptando-se do HT portátil no celular à estação completa na bancada do PC.
+      </p>
+
+      <div class="fleet-grid">
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#D4AF37;box-shadow:0 0 10px #D4AF37"></span>
+            <span class="plan-chip plan-pres mono">PRESIDENTIAL</span>
+          </div>
+          <h3>WPX 1000 Presidential</h3>
+          <p>Preto fosco obsidiana e ouro champanhe. HT enxuto no celular e estação completa sci-fi no PC.</p>
+          <div class="fleet-tags mono"><span>Mapa DX + Arcos</span><span>DSP &amp; FFT</span><span>Mobile + PC</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#00E5FF;box-shadow:0 0 10px #00E5FF"></span>
+            <span class="plan-chip plan-pres mono">PRESIDENTIAL</span>
+          </div>
+          <h3>WPX 1000 Master</h3>
+          <p>Titânio escovado e ciano elétrico com espectro ao vivo, knobs táticos e controles de estúdio.</p>
+          <div class="fleet-tags mono"><span>Espectro Live</span><span>Knobs Táticos</span><span>Mobile + PC</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#84CC16;box-shadow:0 0 10px #84CC16"></span>
+            <span class="plan-chip plan-pres mono">PRESIDENTIAL</span>
+          </div>
+          <h3>WPX 900 Tactical</h3>
+          <p>Estilo MIL-SPEC verde oliva com Watch List M1–M4, Dupla Escuta real e Mapa + Radar simultâneos.</p>
+          <div class="fleet-tags mono"><span>Watch List</span><span>Dupla Escuta</span><span>Mapa + Radar</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#8B5CF6;box-shadow:0 0 10px #8B5CF6"></span>
+            <span class="plan-chip plan-pres mono">PRESIDENTIAL</span>
+          </div>
+          <h3>WPX 750 Studio</h3>
+          <p>Mesa broadcast com rack de Equalizador 10 bandas interativo, VU estéreo L/R e selo ON AIR.</p>
+          <div class="fleet-tags mono"><span>EQ 10 Bandas</span><span>VU Estéreo</span><span>ON AIR</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#38BDF8;box-shadow:0 0 10px #38BDF8"></span>
+            <span class="plan-chip plan-exp mono">EXPLORER</span>
+          </div>
+          <h3>WPX 500 Explorer</h3>
+          <p>Estação DX tática com LCD customizável em 4 cores, acabamento de knobs e modo noturno.</p>
+          <div class="fleet-tags mono"><span>LCD Custom</span><span>Radar 60fps</span><span>Modo Noturno</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#F59E0B;box-shadow:0 0 10px #F59E0B"></span>
+            <span class="plan-chip plan-exp mono">EXPLORER</span>
+          </div>
+          <h3>WPX 350 Classic DX</h3>
+          <p>Laterais de nogueira, knobs cromados, chaves alavanca físicas e S-Meter de ponteiro analógico.</p>
+          <div class="fleet-tags mono"><span>Ponteiro S-Meter</span><span>Chaves Alavanca</span><span>PT-500 Mic</span></div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-top">
+            <span class="fleet-dot" style="background:#FF9F1C;box-shadow:0 0 10px #FF9F1C"></span>
+            <span class="plan-chip plan-exp mono">EXPLORER</span>
+          </div>
+          <h3>WPX 200 Road King</h3>
+          <p>Feito para a estrada: alto contraste, atalhos instantâneos CH 19 / CH 09 e botão PTT gigante.</p>
+          <div class="fleet-tags mono"><span>CH 19 / 09</span><span>PTT Gigante</span><span>Lista km</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="block" id="recursos">
+      <div class="sec-kicker mono">Engenharia de Rádio</div>
+      <h2>Muito além de um walkie-talkie</h2>
+      <p class="sec-desc">
+        Construído com foco em baixa latência, privacidade de localização e experiência fiel ao radioamadorismo PX.
+      </p>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-ico">📡</div>
+          <h3>Radar DX &amp; Arcos Ionosféricos</h3>
+          <p>Varredura rotativa em 60 fps e arcos luminosos no mapa mundial conectando você aos operadores em TX e RX.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🎛️</div>
+          <h3>Equalizador 10 Bandas &amp; DSP</h3>
+          <p>Ajuste cada faixa de frequência em tempo real, com compressor, gate de ruído e presets Natural, Grave, Agudo e Locutor.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🔗</div>
+          <h3>Station Link (Celular + PC)</h3>
+          <p>Pareie seu celular com o WPX no Linux para usar o smartphone como microfone PTT sem fio direto na sua bancada.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">👥</div>
+          <h3>Macanudos no Canal ao Vivo</h3>
+          <p>Veja quem está no QAP direto na tela inicial, quem está falando agora, QRA, QTH, Logbook e Cartões QSL.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🔊</div>
+          <h3>Opus HD, Roger Beep &amp; Squelch</h3>
+          <p>Áudio nítido com baixo consumo de dados, chiadeira realista configurável e Roger Beep com um toque em qualquer rádio.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">📍</div>
+          <h3>QTH Inteligente com Privacidade</h3>
+          <p>Detecção aproximada de cidade com selo GPS ✓ ou referência manual — você controla exatamente o que compartilha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALAÇÃO -->
+    <section class="block" id="instalar">
+      <div class="sec-kicker mono">Primeiros Passos</div>
+      <h2>Como instalar em 1 minuto</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="android">Android (.apk)</button>
+        <button type="button" class="tab-btn" data-tab="linux">Linux (.deb)</button>
+      </div>
+
+      <div class="steps" id="tab-android">
+        <article class="step">
+          <span class="step-num mono">01 / DOWNLOAD</span>
+          <h3>Baixe o APK oficial</h3>
+          <p>Toque em <strong>Baixar para Android</strong> no topo da página. O link aponta sempre para a build mais recente.</p>
+        </article>
+        <article class="step">
+          <span class="step-num mono">02 / PERMISSÃO</span>
+          <h3>Instale normalmente</h3>
+          <p>Abra o arquivo <code>wpx-*.apk</code> em Downloads. Se o Android pedir, autorize a instalação por esse navegador.</p>
+        </article>
+        <article class="step">
+          <span class="step-num mono">03 / NO AR</span>
+          <h3>Escolha seu rádio</h3>
+          <p>Crie seu indicativo, abra <strong>Configurações → Minha Bancada</strong>, escolha sua skin e segure o PTT para falar.</p>
+        </article>
+      </div>
+
+      <div class="steps" id="tab-linux" hidden>
+        <article class="step">
+          <span class="step-num mono">01 / DOWNLOAD</span>
+          <h3>Baixe o pacote .deb</h3>
+          <p>Compatível com Ubuntu 24.04, Pop!_OS 24.04 e derivados amd64 (64-bit).</p>
+        </article>
+        <article class="step">
+          <span class="step-num mono">02 / INSTALAÇÃO</span>
+          <h3>Dois cliques ou terminal</h3>
+          <p>Abra com o GDebi ou execute no terminal:</p>
+          <code class="mono">sudo dpkg -i wpx-radio_*.deb</code>
+        </article>
+        <article class="step">
+          <span class="step-num mono">03 / BANCADA</span>
+          <h3>PTT na Barra de Espaço</h3>
+          <p>Abra <strong>WPX Rádio</strong> no menu do sistema e use a barra de espaço para transmitir com áudio Opus HD.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTEGRIDADE -->
+    <section class="block" id="integridade" hidden>
+      <div class="sec-kicker mono">Verificação Criptográfica</div>
+      <h2>Integridade SHA-256</h2>
+      <div class="verify-box">
+        <div class="verify-row" id="apk-verify" hidden>
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--gold);margin-bottom:4px">ANDROID APK</div>
+            <code class="mono" id="apk-hash"></code>
+          </div>
+          <button type="button" class="copy-btn" id="apk-copy">Copiar hash</button>
+        </div>
+        <div class="verify-row" id="deb-verify" hidden>
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--cyan);margin-bottom:4px">LINUX .DEB</div>
+            <code class="mono" id="deb-hash"></code>
+          </div>
+          <button type="button" class="copy-btn" id="deb-copy">Copiar hash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="sec-kicker mono">Perguntas Frequentes</div>
+      <h2>Dúvidas rápidas</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Já tenho o WPX no Android. Como atualizo?</summary>
+          <p>Abra o aplicativo e toque em <strong>Baixar</strong> na barra de atualização que aparece no topo. Instale por cima da versão atual — suas credenciais, logbook e preferências são preservados.</p>
+        </details>
+        <details>
+          <summary>O app funciona com a tela apagada no celular?</summary>
+          <p>Sim! O serviço de recepção em segundo plano mantém você na escuta do canal mesmo com a tela bloqueada. Por segurança, o microfone nunca transmite em segundo plano.</p>
+        </details>
+        <details>
+          <summary>Os 7 rádios da Minha Bancada são pagos?</summary>
+          <p>Durante o <strong>Beta Aberto</strong>, toda a frota (incluindo WPX 1000 Presidential, Master, Tactical e Studio) está 100% liberada gratuitamente para testes da comunidade.</p>
+        </details>
+        <details>
+          <summary>Minha localização exata aparece no Radar DX?</summary>
+          <p>Não. O QTH Inteligente trabalha apenas com referência aproximada de cidade/grade e você decide se quer aparecer ou manter sua estação oculta.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div class="brand-link">
+        <img src="signal.svg" alt="WPX Signal" style="height:28px">
+        <span class="mono" style="font-size:12px">WPX Rádio · QAP 24h</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://wpx.jalsl.com">wpx.jalsl.com</a>
+        <a href="https://deartis.github.io/wpx_dwn/">GitHub Pages</a>
+        <a href="https://github.com/deartis/wpx_dwn/releases" target="_blank" rel="noopener">Todas as versões ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
